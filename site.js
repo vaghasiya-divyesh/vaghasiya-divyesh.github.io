@@ -23,7 +23,10 @@
     papers.forEach(p => { p.hidden = filter !== 'all' && p.dataset.publication !== filter; if (!p.hidden) count++; });
     filters?.querySelectorAll('[data-filter]').forEach(b => { const active = b.dataset.filter === filter; b.setAttribute('aria-pressed', String(active)); b.classList.toggle('is-active', active); });
     const status = document.querySelector('#filter-status');
-    if (status) status.textContent = `Showing ${count} ${filter === 'all' ? 'publications' : filter === 'journal' ? 'journal articles' : 'preprint'}.`;
+    if (status) {
+      const paperType = filter === 'all' ? 'publication' : filter === 'journal' ? 'journal article' : 'preprint';
+      status.textContent = `Showing ${count} ${paperType}${count === 1 ? '' : 's'}.`;
+    }
   };
   if (filters && papers.length) {
     filters.hidden = false;
